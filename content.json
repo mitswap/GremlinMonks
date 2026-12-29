@@ -1,6 +1,28 @@
 {
   "achievements": [
     {
+      "id": "my8j2q7dcsvy",
+      "icon": "trophy",
+      "glass": "Storm",
+      "photos": [
+        "images/my8j2q7dcsvy-my8j9os80.jpg",
+        "images/my8j2q7dcsvy-my8j9r0x1.jpg"
+      ],
+      "title": "Three Minute Thesis",
+      "result": "Finalist",
+      "event": "CUET_3MT",
+      "date": "July, 2026",
+      "summary": "A warm experience of presenting our very own research.",
+      "challenge": "To present your own thesis or research idea in front of jam packed auditorium.",
+      "solution": "We have discovered a brand new idea of Dual Metric audit of Credit Scoring controlled by Machine Learning.",
+      "outcome": "A research paper, presentation slide, pitch.",
+      "stack": [
+        "Python",
+        "Latex"
+      ],
+      "link": ""
+    },
+    {
       "id": "my8inlwde1fl",
       "icon": "bolt",
       "glass": "Rose",
