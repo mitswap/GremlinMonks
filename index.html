@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>GremlinMonks</title>
+<meta name="description" content="GremlinMonks is a hackathon team. View our achievements, our team and how we work.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M9 15 1 4l12 5zm14 0 8-11-12 5z' fill='%238ccf9a'/%3E%3Cpath d='M16 2C7 5 6 14 6 19c0 7 5 11 10 11s10-4 10-11c0-5-1-14-10-17z' fill='%238f1238'/%3E%3Cellipse cx='16' cy='19' rx='7' ry='8' fill='%231a0b24'/%3E%3Ccircle cx='13' cy='18' r='2.2' fill='%23ffc145'/%3E%3Ccircle cx='19' cy='18' r='2.2' fill='%23ffc145'/%3E%3C/svg%3E">
+<script>
+/* Pick the theme before anything paints: saved choice, then system setting. */
+(function(){var d=document.documentElement,t=d.dataset.theme;try{t=localStorage.getItem('gm-theme')||t}catch(e){}
+d.dataset.theme=t||(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');d.classList.add('js')})();
+</script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#about">Skip to content</a>
+<canvas id="paint" aria-hidden="true"></canvas>
+
+<header class="bar">
+  <a class="logo glass" href="#top">GremlinMonks</a>
+  <nav class="dock glass" aria-label="Sections">
+    <a href="#about">About</a><a href="#achievements">Achievements</a><a href="#process">Process</a><a href="#team">Team</a><a href="#contact">Contact</a>
+  </nav>
+  <button class="mode glass" id="mode" type="button"><span class="knob" aria-hidden="true"></span><span id="modeText">Dark mode</span></button>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="hero-text">
+      <h1 aria-label="GremlinMonks"><span class="line" aria-hidden="true">Gremlin</span><span class="line" aria-hidden="true">Monks</span></h1>
+      <p class="lead">A hackathon team that plans with discipline, builds with imagination and delivers working solutions on time.</p>
+      <p class="actions"><a class="btn solid" href="#achievements">View achievements</a><a class="btn glass" href="#team">Meet the team</a></p>
+    </div>
+    <div class="rose" id="rose">
+      <div id="panes"></div>
+      <button id="mascot" type="button" aria-label="Switch between light and dark mode"></button>
+      <p class="hint">Select a pane to hear it, or the figure to change the theme.</p>
+    </div>
+  </section>
+
+  <section id="about" class="wrap">
+    <h2 class="wipe">Two strengths, one team</h2>
+    <p class="intro">Our name reflects how we work. The monk stands for discipline and focus. The gremlin stands for curiosity and bold ideas. Good projects need both.</p>
+    <div class="halves">
+      <article class="half glass day">
+        <h3>Discipline</h3>
+        <ul><li>We research the problem before writing code</li><li>We set a realistic scope and keep to it</li><li>We document our work clearly</li></ul>
+        <button class="btn" type="button" data-set="light">View in light mode</button>
+      </article>
+      <article class="half glass night">
+        <h3>Imagination</h3>
+        <ul><li>We explore unconventional solutions</li><li>We prototype early and test often</li><li>We design products people enjoy using</li></ul>
+        <button class="btn" type="button" data-set="dark">View in dark mode</button>
+      </article>
+    </div>
+  </section>
+
+  <section id="achievements">
+    <div class="wrap head">
+      <div><h2 class="wipe">Achievements</h2>
+      <p class="intro">Each window represents one of our results. Select a window to see the project, photos and details.</p></div>
+      <div class="arrows"><button class="round glass" id="prev" type="button" aria-label="Previous achievement">‹</button><button class="round glass" id="next" type="button" aria-label="Next achievement">›</button></div>
+    </div>
+    <div class="gallery" id="gallery" tabindex="0" role="region" aria-label="Achievements"></div>
+  </section>
+
+  <section id="process" class="wrap">
+    <h2 class="wipe">How we work</h2>
+    <p class="intro">Our approach to a 24-hour hackathon, from the first reading of the brief to the final presentation.</p>
+    <div class="burn">
+      <div class="stand" aria-hidden="true">
+        <div class="column"><div class="wax" id="wax"><b class="flame"></b><i></i><i></i><i></i></div></div>
+        <div class="plate"></div><p id="hourNow">Hour 0</p>
+      </div>
+      <ol id="hours"></ol>
+    </div>
+  </section>
+
+  <section id="team" class="wrap">
+    <h2 class="wipe">Our team</h2>
+    <p class="intro">The people behind GremlinMonks.</p>
+    <div class="crew" id="crew"></div>
+  </section>
+
+  <section id="contact" class="wrap">
+    <div class="call glass">
+      <h2 class="wipe">Contact us</h2>
+      <p class="intro">For event invitations, collaborations and general enquiries, please write to us.</p>
+      <p class="mail"><a id="mail"></a><button class="btn glass" id="copy" type="button">Copy email</button></p>
+      <p class="links" id="links"></p>
+      <p id="status" role="status"></p>
+    </div>
+  </section>
+</main>
+<footer class="wrap"><p>© GremlinMonks. All rights reserved.</p><span><a href="#admin" id="adminLink">Admin</a><a href="#top">Back to top</a></span></footer>
+
+<!-- Everything below is for the signed-in owner, except the first dialog -->
+<dialog id="detail" aria-labelledby="dTitle"></dialog>
+
+<div class="adminbar glass" id="adminBar" hidden>
+  <p id="barMsg" role="status"></p>
+  <button class="btn" id="undo" type="button">Undo</button><button class="btn" id="discard" type="button">Discard</button>
+  <button class="btn" id="signOut" type="button">Sign out</button><button class="btn solid" id="goPublish" type="button">Publish</button>
+</div>
+
+<dialog id="signin" class="narrow" aria-labelledby="sTitle"><div class="sheet glass single"><form class="copy">
+  <h3 id="sTitle">Admin sign-in</h3>
+  <p>Only the owner of this website can add or edit content.</p>
+  <label id="repoField">Repository<input name="repo" placeholder="username/repository" autocapitalize="off" spellcheck="false"></label>
+  <label>GitHub access token<input name="token" type="password" required autocomplete="off"></label>
+  <p class="fine"><a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">Create a token on GitHub</a>. Limit it to this repository and set Contents to Read and write. It is sent only to GitHub and forgotten when you close this tab.</p>
+  <p class="msg" role="alert"></p>
+  <p class="actions"><button class="btn solid">Sign in</button><button class="btn" id="cancelSign" type="button">Cancel</button><button class="btn" id="trial" type="button">Try the editor here</button></p>
+</form></div></dialog>
+
+<dialog id="editor" aria-labelledby="eTitle"><div class="sheet glass">
+  <div class="frame"><div class="window preview" aria-hidden="true"></div></div>
+  <form class="copy" autocomplete="off">
+    <h3 id="eTitle">Add achievement</h3>
+    <label>Title<input name="title" required maxlength="60"></label>
+    <label>Photos<input name="files" type="file" accept="image/*" multiple></label>
+    <p class="fine">Up to 6. The first photo is the cover; select another to make it the cover.</p>
+    <div class="thumbs"></div>
+    <label>Award or result<input name="result" maxlength="40" list="places" placeholder="Champion"></label>
+    <datalist id="places"><option>Champion<option>First runner-up<option>Second runner-up<option>Finalist<option>Best design<option>Best innovation<option>People's choice</datalist>
+    <div class="two"><label>Event<input name="event" maxlength="80"></label><label>Date<input name="date" maxlength="30" placeholder="March 2026"></label></div>
+    <label>Summary<textarea name="summary" rows="2" maxlength="240"></textarea></label>
+    <label>Challenge<textarea name="challenge" rows="2"></textarea></label>
+    <label>Solution<textarea name="solution" rows="3"></textarea></label>
+    <label>Outcome<textarea name="outcome" rows="2"></textarea></label>
+    <label>Technologies, separated by commas<input name="stack" data-list placeholder="React, Python"></label>
+    <label>Project link<input name="link" data-url inputmode="url" placeholder="https://"></label>
+    <fieldset><legend>Icon, shown when there is no photo</legend><div class="picks" id="icons"></div></fieldset>
+    <fieldset><legend>Glass colours</legend><div class="picks glasses"></div></fieldset>
+    <p class="msg" role="alert"></p>
+    <p class="actions"><button class="btn solid">Save</button><button class="btn" data-cancel type="button">Cancel</button></p>
+  </form>
+</div></dialog>
+
+<dialog id="memberEditor" aria-labelledby="mTitle"><div class="sheet glass">
+  <div class="frame"><div class="member preview" inert></div></div>
+  <form class="copy" autocomplete="off">
+    <h3 id="mTitle">Add team member</h3>
+    <label>Full name<input name="name" required maxlength="60"></label>
+    <label>Photo<input name="files" type="file" accept="image/*"></label>
+    <p class="fine">A portrait works best. Without a photo, an avatar is shown.</p>
+    <div class="thumbs"></div>
+    <label>Role in the team<input name="role" maxlength="60" placeholder="Backend developer"></label>
+    <label>Institution<input name="institution" maxlength="90"></label>
+    <label>Department or degree<input name="department" maxlength="90" placeholder="BSc in Computer Science"></label>
+    <label>Short biography<textarea name="bio" rows="3" maxlength="280"></textarea></label>
+    <label>Skills, separated by commas<input name="skills" data-list placeholder="Node.js, PostgreSQL"></label>
+    <div class="two"><label>GitHub<input name="github" data-url inputmode="url" placeholder="https://"></label><label>LinkedIn<input name="linkedin" data-url inputmode="url" placeholder="https://"></label></div>
+    <div class="two"><label>Website<input name="website" data-url inputmode="url" placeholder="https://"></label><label>Email, shown publicly<input name="email" type="email"></label></div>
+    <fieldset><legend>Avatar colours</legend><div class="picks glasses"></div></fieldset>
+    <p class="msg" role="alert"></p>
+    <p class="actions"><button class="btn solid">Save</button><button class="btn" data-cancel type="button">Cancel</button></p>
+  </form>
+</div></dialog>
+<script src="data.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
