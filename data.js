@@ -7,9 +7,9 @@ const SITE = {
   // Only needed if you use your own domain. Example: "username/repository"
   repo: "",
 
-  email: "hello@example.com",
+  email: "gremlinmonks@gmail.com",
   links: [
-    { label: "GitHub", url: "https://github.com/" },
+    { label: "GitHub", url: "https://github.com/mitswap" },
     { label: "LinkedIn", url: "https://www.linkedin.com/" },
     { label: "Devpost", url: "https://devpost.com/" }
   ],
