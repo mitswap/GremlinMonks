@@ -45,5 +45,33 @@
       "link": "https://sme-ai-dashboard.vercel.app"
     }
   ],
-  "team": []
+  "team": [
+    {
+      "id": "my8ja7mafwl9",
+      "icon": "trophy",
+      "glass": "Amber",
+      "photos": [
+        "images/my8ja7mafwl9-my8jgqe50.jpg"
+      ],
+      "name": "Susmit Debnath Swapnil",
+      "role": "AI/ML Engineer, Team Leader",
+      "institution": "Shahjalal University of Science & Technology",
+      "department": "BSc Engineering in CSE",
+      "bio": "A Culer Forever..",
+      "skills": [
+        "MERN",
+        "Flusk",
+        "Flutter",
+        "FastAPI",
+        "PostgreSQL",
+        "TypeScript",
+        "ML",
+        "DL"
+      ],
+      "github": "https://github.com/mitswap",
+      "linkedin": "https://www.linkedin.com/in/susmit-debnath-4445973a7",
+      "website": "https://susmitdebnath.netlify.app/",
+      "email": "susmitdebnath9@gmail.com"
+    }
+  ]
 }
