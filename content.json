@@ -1,4 +1,27 @@
 {
-  "achievements": [],
+  "achievements": [
+    {
+      "id": "my8inlwde1fl",
+      "icon": "bolt",
+      "glass": "Rose",
+      "photos": [
+        "images/my8inlwde1fl-my8izl3q0.jpg",
+        "images/my8inlwde1fl-my8izn961.jpg"
+      ],
+      "title": "First Hackathon",
+      "result": "Finalist",
+      "event": "Infinity AI Buildfest",
+      "date": "June, 2026",
+      "summary": "A great gathering of talented AI builders.",
+      "challenge": "SME AI DASHBOARD",
+      "solution": "We built an entire website which can manage a small business from the scratch, plan and predict every little details.",
+      "outcome": "An AI integrated modern website",
+      "stack": [
+        "TypeScript",
+        "JavaScript"
+      ],
+      "link": "https://sme-ai-dashboard.vercel.app"
+    }
+  ],
   "team": []
 }
