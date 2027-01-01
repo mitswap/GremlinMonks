@@ -95,6 +95,27 @@
       "linkedin": "",
       "website": "",
       "email": "shimuldas1023@gmail.com"
+    },
+    {
+      "id": "mycn5qgf67t8",
+      "icon": "trophy",
+      "glass": "Plum",
+      "photos": [
+        "images/mycn5qgf67t8-mycnfbo90.jpg"
+      ],
+      "name": "Dipok Debnath",
+      "role": "Frontend Developer, QA tester",
+      "institution": "Shahjalal University of Science & Technology",
+      "department": "BSc Engineering in CSE",
+      "bio": "<3 A h E n S",
+      "skills": [
+        "React",
+        "ThreeJS"
+      ],
+      "github": "https://github.com/ThepokeSUST",
+      "linkedin": "",
+      "website": "",
+      "email": "dipoknathdipu@gmail.com"
     }
   ]
 }
