@@ -116,6 +116,46 @@
       "linkedin": "",
       "website": "",
       "email": "dipoknathdipu@gmail.com"
+    },
+    {
+      "id": "mycnlvb26kbb",
+      "icon": "trophy",
+      "glass": "Emerald",
+      "photos": [
+        "images/mycnlvb26kbb-myco1u5j0.jpg"
+      ],
+      "name": "Sakkar Chanda",
+      "role": "Frontend Developer",
+      "institution": "NIT, Jalandhar",
+      "department": "BTech in CSE",
+      "bio": "Servant of Lord Shree Krishna",
+      "skills": [
+        "React",
+        "NextJS"
+      ],
+      "github": "https://github.com/sakkarchanda",
+      "linkedin": "",
+      "website": "",
+      "email": "scbijoy2022@gmail.com"
+    },
+    {
+      "id": "mycnq1nzyt25",
+      "icon": "trophy",
+      "glass": "Plum",
+      "photos": [],
+      "name": "Maheya Jannat Nilima",
+      "role": "Presentation Lead",
+      "institution": "Rajshahi University of Engineering & Technology",
+      "department": "BSc Engineering in ECE",
+      "bio": "Presenting the tech through the beauty of Spontaneity",
+      "skills": [
+        "Figma",
+        "Gamma"
+      ],
+      "github": "",
+      "linkedin": "https://www.linkedin.com/in/maheya-jannat-nilima-907087220/",
+      "website": "",
+      "email": ""
     }
   ]
 }
